@@ -1,0 +1,14 @@
+This repository contains a binary built from ggml-org/llama.cpp.
+
+Upstream source:
+https://github.com/ggml-org/llama.cpp
+Pinned source commit:
+4cf5cab65d5257be31e7623eb552b1861e969c75
+License:
+MIT
+License text:
+licenses/llama.cpp-MIT.txt
+
+The upstream copyright and license notice are retained. The repository's root
+LICENSE applies to original repository-authored documentation and files only;
+it does not replace the license terms for third-party components.

@@ -1,0 +1,41 @@
+{
+  "artifact": "vulkan-shaders-gen",
+  "artifact_path": "artifacts/llama.cpp/vulkan-shaders-gen",
+  "artifact_size_bytes": 428928,
+  "sha256": "42e137cd7ea444384fab8190c1207a19b591953015e0fe64d1a1ddfaf46eb8fe",
+  "source": {
+    "repository": "https://github.com/ggml-org/llama.cpp",
+    "commit": "4cf5cab65d5257be31e7623eb552b1861e969c75",
+    "license": "MIT",
+    "license_file": "licenses/llama.cpp-MIT.txt"
+  },
+  "build_environment": {
+    "host": "ARM64 Android / Termux",
+    "clang": "21.1.8",
+    "cmake": "4.3.4",
+    "generator": "Ninja",
+    "ninja": "1.13.2",
+    "build_type": "Release",
+    "ggml_vulkan": true,
+    "vulkan_include_dir": "$PREFIX/include",
+    "vulkan_library": "$PREFIX/lib/libvulkan.so"
+  },
+  "binary": {
+    "format": "ELF64",
+    "machine": "AArch64",
+    "type": "PIE",
+    "interpreter": "/system/bin/linker64",
+    "android_api": 30,
+    "needed": ["libc.so", "libc++_shared.so", "libdl.so", "libm.so"]
+  },
+  "verification": {
+    "sha256_verified": true,
+    "elf_metadata_inspected": true,
+    "runtime_qualification": "NOT_YET_COMPLETE"
+  },
+  "notes": [
+    "This is a native Bionic build artifact, not a complete compiler toolchain.",
+    "The binary does not list libvulkan.so as a dynamic dependency.",
+    "The same binary hash was found in two local build directories; only one copy is published."
+  ]
+}

@@ -1,0 +1,20 @@
+Rust Bionic host probe
+Date: 2026-12-08
+rustc: 1.96.0 (ac68faa20 2026-05-25)
+Cargo: 1.96.0
+Host triple: aarch64-linux-android
+Target standard library: aarch64-linux-android
+
+Result: PASS
+Program output:
+Rust ARM64 Bionic host-toolchain probe: PASS
+target=aarch64
+os=android
+
+Source SHA-256:
+4ab57c75f9acfc1cdd36d6fb8f1ca43af778b43841d657bab619b37c9b794610
+
+Executable SHA-256:
+b961ae66f5269c65425befc44709c3a7d86deb66b241b50abf23091699712dcf
+
+This proves the installed Rust compiler and Android standard library can build and run a small Bionic executable. It does not prove the pinned V8 Rust toolchain integration.

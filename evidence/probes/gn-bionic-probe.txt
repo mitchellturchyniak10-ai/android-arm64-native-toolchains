@@ -1,0 +1,19 @@
+GN/Ninja Bionic host probe
+Date: 2026-12-08
+GN: 2405 (e44942b445d9)
+Ninja: 1.13.2
+Clang: 21.1.8
+
+Result: PASS
+Executable: AArch64 Android PIE
+Interpreter: /system/bin/linker64
+Android API: 30
+Program output: GN/Ninja ARM64 Bionic host-toolchain probe: PASS
+
+Source SHA-256:
+a121e5fa3ff76555697c27b60481d843038f8b58724cf5800c677e170ed4ccec
+
+Executable SHA-256:
+b967bff503dd75e6f57ea38314964caabfa437c9ce538a4ea78e32d47dd09f10
+
+This proves GN and Ninja can drive a small native Bionic C++ executable. It does not prove V8's full host-generator configuration.
