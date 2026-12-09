@@ -112,6 +112,10 @@ python3 scripts/validate_manifests.py
 
 This dependency-free checker verifies required fields, local artifact path, recorded size, and SHA-256. It is not a full JSON Schema validator and does not test runtime behavior.
 
+## Build adapters
+
+The repository defines a common adapter lifecycle in [ADAPTER-CONTRACT.md](ADAPTER-CONTRACT.md). The catalog under `adapters/` currently contains specifications only. These are interface plans, not installed tools or completed adapter implementations. Run `python3 scripts/validate_adapters.py` to check catalog consistency and mandatory safety properties.
+
 ## Support boundaries
 
 This project does not promise that an artifact works on every Android version, SoC, GPU, vendor driver, Termux installation, or API level. Device-specific build flags and RUNPATHs must be disclosed. Hardware acceleration is not proven by the presence of a Vulkan library or by successful compilation alone.

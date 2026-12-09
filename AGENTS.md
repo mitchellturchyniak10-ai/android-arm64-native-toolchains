@@ -108,6 +108,9 @@ Separate static inspection, build success, unit tests, runtime tests, integratio
 - `docs/ARTIFACT-QUALIFICATION.md`: current audit findings and release blockers.
 - `inventory/`: observed tools and known builds.
 - `manifests/`: per-artifact machine-readable provenance.
+- `docs/ADAPTER-CONTRACT.md`: normative adapter lifecycle and result contract.
+- `adapters/catalog.json` and `adapters/specs/`: adapter roadmap/specifications; `SPEC_ONLY` is not an implementation claim.
+- `scripts/validate_adapters.py`: dependency-free catalog, path, status, and safety-contract checks.
 - `schemas/`: machine-readable contract schemas.
 - `scripts/validate_manifests.py`: dependency-free structural and local artifact integrity checks; not a full JSON Schema validator.
 - `evidence/`: raw or summarized qualification evidence.
@@ -116,7 +119,7 @@ Separate static inspection, build success, unit tests, runtime tests, integratio
 
 ## Validation commands
 
-Run `python3 scripts/validate_manifests.py` from the repository root. This checks required manifest fields, allowed runtime status, artifact path containment, recorded size, and SHA-256 against the local artifact. It is not a complete JSON Schema implementation. Also run `git diff --check` and any relevant build/test commands.
+Run `python3 scripts/validate_manifests.py` and `python3 scripts/validate_adapters.py` from the repository root. This checks required manifest fields, allowed runtime status, artifact path containment, recorded size, and SHA-256 against the local artifact. It is not a complete JSON Schema implementation. Also run `git diff --check` and any relevant build/test commands.
 
 ## Response format for agents
 

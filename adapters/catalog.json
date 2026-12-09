@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "contract": "docs/ADAPTER-CONTRACT.md",
+  "schema": "schemas/build-adapter.schema.json",
+  "adapters": [
+    {"id": "clang-llvm", "specification": "adapters/specs/clang-llvm.json", "status": "SPEC_ONLY"},
+    {"id": "gn", "specification": "adapters/specs/gn.json", "status": "SPEC_ONLY"},
+    {"id": "ninja", "specification": "adapters/specs/ninja.json", "status": "SPEC_ONLY"},
+    {"id": "cmake", "specification": "adapters/specs/cmake.json", "status": "SPEC_ONLY"},
+    {"id": "rust-cargo", "specification": "adapters/specs/rust-cargo.json", "status": "SPEC_ONLY"},
+    {"id": "android-sysroot", "specification": "adapters/specs/android-sysroot.json", "status": "SPEC_ONLY"},
+    {"id": "elf-inspector", "specification": "adapters/specs/elf-inspector.json", "status": "SPEC_ONLY"},
+    {"id": "vulkan-runtime", "specification": "adapters/specs/vulkan-runtime.json", "status": "SPEC_ONLY"}
+  ]
+}

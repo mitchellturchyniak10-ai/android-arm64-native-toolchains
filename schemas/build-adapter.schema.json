@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mitchellturchyniak10-ai/android-arm64-native-toolchains/blob/main/schemas/build-adapter.schema.json",
+  "title": "Android ARM64 build adapter specification",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "version", "status", "purpose", "license", "platforms", "tools", "operations", "safety", "qualification"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "status": {"enum": ["SPEC_ONLY", "IMPLEMENTED_UNQUALIFIED", "QUALIFIED", "DEPRECATED"]},
+    "purpose": {"type": "string", "minLength": 1},
+    "upstream": {"type": ["string", "null"]},
+    "license": {"type": "string", "minLength": 1},
+    "platforms": {"type": "object", "required": ["host", "libc", "abi", "targets"], "properties": {"host": {"type": "array", "items": {"type": "string"}}, "libc": {"type": "array", "items": {"type": "string"}}, "abi": {"type": "array", "items": {"type": "string"}}, "targets": {"type": "array", "items": {"type": "string"}}}},
+    "tools": {"type": "array", "items": {"type": "object", "required": ["name", "required", "discovery"], "properties": {"name": {"type": "string"}, "required": {"type": "boolean"}, "version_constraint": {"type": ["string", "null"]}, "discovery": {"type": "string"}}}},
+    "operations": {"type": "array", "minItems": 1, "items": {"enum": ["discover", "probe", "plan", "build", "inspect", "report"]}},
+    "inputs": {"type": "array", "items": {"type": "string"}},
+    "outputs": {"type": "array", "items": {"type": "string"}},
+    "environment": {"type": "array", "items": {"type": "string"}},
+    "network": {"enum": ["NONE_BY_DEFAULT", "EXPLICITLY_AUTHORIZED", "REQUIRED"]},
+    "safety": {"type": "object", "required": ["discovery_read_only", "probe_temporary_only", "no_overwrite", "no_automatic_cleanup", "secret_redaction"], "properties": {"discovery_read_only": {"type": "boolean", "const": true}, "probe_temporary_only": {"type": "boolean", "const": true}, "no_overwrite": {"type": "boolean", "const": true}, "no_automatic_cleanup": {"type": "boolean", "const": true}, "secret_redaction": {"type": "boolean", "const": true}}},
+    "qualification": {"type": "object", "required": ["status", "tests", "evidence"], "properties": {"status": {"enum": ["PASS", "FAIL", "NOT_RUN", "NOT_YET_COMPLETE", "UNKNOWN", "NOT_APPLICABLE"]}, "tests": {"type": "array", "items": {"type": "string"}}, "evidence": {"type": "array", "items": {"type": "string"}}}},
+    "failure_codes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

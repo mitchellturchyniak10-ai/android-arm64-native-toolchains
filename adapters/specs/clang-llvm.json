@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "id": "clang-llvm",
+  "name": "Clang / LLVM",
+  "version": "0.1.0",
+  "status": "SPEC_ONLY",
+  "purpose": "Discover and validate the native Clang/LLVM compiler, linker, archiver, resource directory, target defaults and Bionic sysroot configuration.",
+  "upstream": "https://github.com/llvm/llvm-project",
+  "license": "MIT (adapter specification; implementation must independently review upstream and dependency licenses)",
+  "platforms": {
+    "host": [
+      "Android with Termux"
+    ],
+    "libc": [
+      "Bionic"
+    ],
+    "abi": [
+      "aarch64-linux-android"
+    ],
+    "targets": [
+      "aarch64-linux-android"
+    ]
+  },
+  "tools": [
+    {
+      "name": "clang",
+      "required": true,
+      "version_constraint": null,
+      "discovery": "Locate clang on PATH; capture absolute path and version; do not install or replace."
+    },
+    {
+      "name": "clang++",
+      "required": false,
+      "version_constraint": null,
+      "discovery": "Locate clang++ on PATH; capture absolute path and version; do not install or replace."
+    },
+    {
+      "name": "ld.lld",
+      "required": false,
+      "version_constraint": null,
+      "discovery": "Locate ld.lld on PATH; capture absolute path and version; do not install or replace."
+    },
+    {
+      "name": "llvm-ar",
+      "required": false,
+      "version_constraint": null,
+      "discovery": "Locate llvm-ar on PATH; capture absolute path and version; do not install or replace."
+    }
+  ],
+  "operations": [
+    "discover",
+    "probe",
+    "plan",
+    "build",
+    "inspect",
+    "report"
+  ],
+  "inputs": [
+    "Explicit operation and workspace path",
+    "User-approved source revision and build configuration"
+  ],
+  "outputs": [
+    "Structured operation result",
+    "Scoped logs and evidence",
+    "Declared build outputs only for approved build operation"
+  ],
+  "environment": [
+    "CC",
+    "CXX",
+    "AR",
+    "LLVM_SYSROOT",
+    "ANDROID_API"
+  ],
+  "network": "NONE_BY_DEFAULT",
+  "safety": {
+    "discovery_read_only": true,
+    "probe_temporary_only": true,
+    "no_overwrite": true,
+    "no_automatic_cleanup": true,
+    "secret_redaction": true
+  },
+  "qualification": {
+    "status": "NOT_RUN",
+    "tests": [],
+    "evidence": []
+  },
+  "failure_codes": [
+    "TOOL_NOT_FOUND",
+    "VERSION_UNSUPPORTED",
+    "TARGET_MISMATCH",
+    "SYSROOT_INCOMPLETE",
+    "PROBE_FAILED",
+    "BUILD_FAILED",
+    "DEPENDENCY_UNRESOLVED",
+    "RUNTIME_UNQUALIFIED"
+  ]
+}

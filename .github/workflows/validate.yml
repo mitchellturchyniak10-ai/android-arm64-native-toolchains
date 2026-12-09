@@ -25,6 +25,9 @@ jobs:
       - name: Validate artifact manifests and local hashes
         run: python scripts/validate_manifests.py
 
+      - name: Validate adapter catalog and specifications
+        run: python scripts/validate_adapters.py
+
       - name: Parse all JSON metadata
         run: |
           python - <<'PY'
