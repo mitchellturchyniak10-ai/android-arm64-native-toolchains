@@ -8,8 +8,14 @@ The project starts from a real Android ARM64 device running Termux. It aims to m
 
 - [Human guide](docs/HUMAN-GUIDE.md) — environment model, current status, artifact verification, contribution and support boundaries.
 - [AI/agent instructions](AGENTS.md) — normative rules for automated contributors and build agents.
+- [Contributing](CONTRIBUTING.md) — contribution, testing, licensing, and review requirements.
+- [Security policy](SECURITY.md) — private vulnerability reporting and artifact integrity.
+- [Support](SUPPORT.md) — where to ask questions and what diagnostic details to provide.
+- [Governance](GOVERNANCE.md) — project decisions and release authority.
 - [Artifact qualification ledger](docs/ARTIFACT-QUALIFICATION.md) — observed CPU/Vulkan outputs, dependencies, portability issues, and release blockers.
-- [Machine-readable project status](project-status.json) — current capability states; schema in `schemas/project-status.schema.json`.
+- [Reproducible builds](docs/REPRODUCIBLE-BUILDS.md) — build records, evidence, and Android/Bionic checks.
+- [Release checklist](docs/RELEASE-CHECKLIST.md) — requirements before publishing artifacts.
+- [Machine-readable project status](project-status.json) — current capability states; schema in `schemas/project-status.schema.json`; artifact manifests use `schemas/artifact-manifest.schema.json`.
 
 ## What this repository contains
 

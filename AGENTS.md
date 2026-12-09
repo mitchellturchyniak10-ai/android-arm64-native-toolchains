@@ -100,14 +100,23 @@ Separate static inspection, build success, unit tests, runtime tests, integratio
 
 - `README.md`: short public overview.
 - `AGENTS.md`: agent operating contract.
+- `CONTRIBUTING.md`: human contribution workflow.
+- `SECURITY.md`: vulnerability reporting policy.
+- `SUPPORT.md`: user support and diagnostic requirements.
+- `GOVERNANCE.md`: decision and release authority.
 - `docs/HUMAN-GUIDE.md`: human onboarding and usage guidance.
 - `docs/ARTIFACT-QUALIFICATION.md`: current audit findings and release blockers.
 - `inventory/`: observed tools and known builds.
 - `manifests/`: per-artifact machine-readable provenance.
 - `schemas/`: machine-readable contract schemas.
+- `scripts/validate_manifests.py`: dependency-free structural and local artifact integrity checks; not a full JSON Schema validator.
 - `evidence/`: raw or summarized qualification evidence.
 - `artifacts/`: only explicitly approved, provenance-documented artifacts.
 - `licenses/` and `THIRD-PARTY-NOTICES`: licensing records.
+
+## Validation commands
+
+Run `python3 scripts/validate_manifests.py` from the repository root. This checks required manifest fields, allowed runtime status, artifact path containment, recorded size, and SHA-256 against the local artifact. It is not a complete JSON Schema implementation. Also run `git diff --check` and any relevant build/test commands.
 
 ## Response format for agents
 

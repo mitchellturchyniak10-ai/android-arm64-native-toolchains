@@ -96,9 +96,21 @@ Before relying on a binary, verify all of the following:
 
 ## Contributing
 
+Read [CONTRIBUTING.md](../CONTRIBUTING.md) before submitting changes. For vulnerability reports, use [SECURITY.md](../SECURITY.md); for usage questions, see [SUPPORT.md](../SUPPORT.md).
+
 Contributions should be source-first, open-source, license-compatible, reviewable, and reproducible. Submit source changes, adapter patches, manifests, test programs, and evidence. Do not submit credentials, private data, model weights, proprietary application files, or unrelated binaries.
 
 For a new binary, open a change containing its provenance manifest and license review before proposing a release asset. Keep the raw build output separate from the source tree and preserve the original upstream revision.
+
+## Manifest integrity check
+
+From the repository root, run:
+
+```sh
+python3 scripts/validate_manifests.py
+```
+
+This dependency-free checker verifies required fields, local artifact path, recorded size, and SHA-256. It is not a full JSON Schema validator and does not test runtime behavior.
 
 ## Support boundaries
 

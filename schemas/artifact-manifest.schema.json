@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mitchellturchyniak10-ai/android-arm64-native-toolchains/blob/main/schemas/artifact-manifest.schema.json",
+  "title": "Android ARM64 native artifact manifest",
+  "type": "object",
+  "required": ["artifact", "artifact_path", "artifact_size_bytes", "sha256", "source", "build_environment", "binary", "verification"],
+  "properties": {
+    "artifact": {"type": "string", "minLength": 1},
+    "artifact_path": {"type": "string", "minLength": 1},
+    "artifact_size_bytes": {"type": "integer", "minimum": 1},
+    "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "source": {
+      "type": "object",
+      "required": ["repository", "commit", "license", "license_file"],
+      "properties": {
+        "repository": {"type": "string", "format": "uri"},
+        "commit": {"type": "string", "minLength": 7},
+        "license": {"type": "string"},
+        "license_file": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "build_environment": {"type": "object"},
+    "binary": {
+      "type": "object",
+      "required": ["format", "machine", "type", "interpreter", "android_api", "needed"],
+      "properties": {
+        "format": {"type": "string"},
+        "machine": {"type": "string"},
+        "type": {"type": "string"},
+        "interpreter": {"type": "string"},
+        "android_api": {"type": "integer", "minimum": 1},
+        "needed": {"type": "array", "items": {"type": "string"}},
+        "runpath": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "verification": {
+      "type": "object",
+      "required": ["sha256_verified", "elf_metadata_inspected", "runtime_qualification"],
+      "properties": {
+        "sha256_verified": {"type": "boolean"},
+        "elf_metadata_inspected": {"type": "boolean"},
+        "runtime_qualification": {"enum": ["PASS", "FAIL", "NOT_RUN", "NOT_YET_COMPLETE", "UNKNOWN", "NOT_APPLICABLE"]}
+      },
+      "additionalProperties": true
+    },
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}
