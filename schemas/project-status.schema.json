@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mitchellturchyniak10-ai/android-arm64-native-toolchains/blob/main/schemas/project-status.schema.json",
+  "title": "Android ARM64 Native Toolchains project status",
+  "type": "object",
+  "required": ["schema_version", "project", "platform", "capabilities", "release_policy"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "project": {"type": "object", "required": ["name", "repository", "status"], "properties": {"name": {"type": "string"}, "repository": {"type": "string", "format": "uri"}, "status": {"type": "string"}}},
+    "platform": {"type": "object", "properties": {"reference_host": {"type": "string"}, "abi": {"type": "string"}, "libc": {"type": "string"}, "reference_artifact_android_api": {"type": ["integer", "null"]}}},
+    "capabilities": {"type": "array", "items": {"type": "object", "required": ["id", "status", "evidence"], "properties": {"id": {"type": "string"}, "status": {"enum": ["PASS", "FAIL", "NOT_RUN", "NOT_YET_COMPLETE", "UNKNOWN", "NOT_APPLICABLE"]}, "evidence": {"type": "array", "items": {"type": "string"}}, "notes": {"type": "string"}}}},
+    "release_policy": {"type": "object", "required": ["source_first", "license_review_required", "runtime_test_required"], "properties": {"source_first": {"type": "boolean"}, "license_review_required": {"type": "boolean"}, "runtime_test_required": {"type": "boolean"}}}
+  }
+}

@@ -4,6 +4,13 @@ Open-source native build toolchains, Bionic-compatible build adapters, verified 
 
 The project starts from a real Android ARM64 device running Termux. It aims to make native builds on Android useful to the wider open-source community—not only one application.
 
+## Documentation
+
+- [Human guide](docs/HUMAN-GUIDE.md) — environment model, current status, artifact verification, contribution and support boundaries.
+- [AI/agent instructions](AGENTS.md) — normative rules for automated contributors and build agents.
+- [Artifact qualification ledger](docs/ARTIFACT-QUALIFICATION.md) — observed CPU/Vulkan outputs, dependencies, portability issues, and release blockers.
+- [Machine-readable project status](project-status.json) — current capability states; schema in `schemas/project-status.schema.json`.
+
 ## What this repository contains
 
 - Verified native ARM64/Bionic build artifacts produced from open-source source trees.

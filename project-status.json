@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "name": "Android ARM64 Native Toolchains",
+    "repository": "https://github.com/mitchellturchyniak10-ai/android-arm64-native-toolchains",
+    "status": "ACTIVE_ENGINEERING_NOT_A_COMPLETE_NDK"
+  },
+  "platform": {
+    "reference_host": "ARM64 Android with Termux",
+    "abi": "aarch64-linux-android",
+    "libc": "Bionic",
+    "reference_artifact_android_api": 30
+  },
+  "capabilities": [
+    {"id": "clang-cxx20-bionic-probe", "status": "PASS", "evidence": ["evidence/probes/gn-bionic-probe.txt"], "notes": "Direct Clang C++20 compile/link/run probe; inspect evidence for exact command and output."},
+    {"id": "gn-ninja-bionic-host-probe", "status": "PASS", "evidence": ["evidence/probes/gn-bionic-probe.txt"], "notes": "GN generation and Ninja build of a custom Bionic executable."},
+    {"id": "rust-aarch64-linux-android-probe", "status": "PASS", "evidence": ["evidence/probes/rust-bionic-probe.txt"], "notes": "Rust compile and execute probe."},
+    {"id": "published-vulkan-shaders-gen-runtime", "status": "NOT_YET_COMPLETE", "evidence": ["manifests/vulkan-shaders-gen.json"], "notes": "Checksum and ELF metadata inspected; runtime qualification remains incomplete."},
+    {"id": "llama-cpp-cpu-bundle", "status": "NOT_YET_COMPLETE", "evidence": ["docs/ARTIFACT-QUALIFICATION.md"], "notes": "Local build exists; dependency, license, packaging and runtime audit remain."},
+    {"id": "llama-cpp-vulkan-bundle", "status": "NOT_YET_COMPLETE", "evidence": ["docs/ARTIFACT-QUALIFICATION.md"], "notes": "Local build exists; Vulkan runtime, dependency, license and packaging audit remain."},
+    {"id": "native-v8-build", "status": "NOT_RUN", "evidence": [], "notes": "No native V8 build is claimed."},
+    {"id": "codex-0.174.0-build", "status": "NOT_RUN", "evidence": [], "notes": "Build not started; preserve existing Codex installation."},
+    {"id": "complete-ndk-host-toolchain", "status": "NOT_APPLICABLE", "evidence": [], "notes": "This repository does not currently provide or claim a complete NDK host-tool distribution."}
+  ],
+  "release_policy": {
+    "source_first": true,
+    "license_review_required": true,
+    "runtime_test_required": true
+  }
+}
