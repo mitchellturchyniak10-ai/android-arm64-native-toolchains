@@ -1,0 +1,42 @@
+name: Repository validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate manifests and repository metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Validate artifact manifests and local hashes
+        run: python scripts/validate_manifests.py
+
+      - name: Parse all JSON metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          paths = sorted(Path('.').rglob('*.json'))
+          paths = [p for p in paths if '.git' not in p.parts]
+          for path in paths:
+              json.loads(path.read_text(encoding='utf-8'))
+              print(f'PASS JSON {path}')
+          print(f'PASS: {len(paths)} JSON files parsed')
+          PY
+
+      - name: Check patch whitespace
+        run: git diff --check

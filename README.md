@@ -12,6 +12,7 @@ The project starts from a real Android ARM64 device running Termux. It aims to m
 - [Security policy](SECURITY.md) — private vulnerability reporting and artifact integrity.
 - [Support](SUPPORT.md) — where to ask questions and what diagnostic details to provide.
 - [Governance](GOVERNANCE.md) — project decisions and release authority.
+- [Compatibility matrix](docs/COMPATIBILITY.md) — tested reference environment and explicitly untested portability dimensions.
 - [Artifact qualification ledger](docs/ARTIFACT-QUALIFICATION.md) — observed CPU/Vulkan outputs, dependencies, portability issues, and release blockers.
 - [Reproducible builds](docs/REPRODUCIBLE-BUILDS.md) — build records, evidence, and Android/Bionic checks.
 - [Release checklist](docs/RELEASE-CHECKLIST.md) — requirements before publishing artifacts.
@@ -65,6 +66,10 @@ The complete NDK host-tool distribution was not installed. Termux's ndk-sysroot 
 - Codex 0.174.0 build: NOT STARTED.
 
 See evidence/probes/ and inventory/.
+
+## Continuous validation
+
+GitHub Actions runs the repository manifest/hash validator, parses JSON metadata, and checks patch whitespace on pushes and pull requests. This CI validates repository integrity only; it does not build Android binaries or qualify runtime compatibility.
 
 ## Reproducibility and trust
 

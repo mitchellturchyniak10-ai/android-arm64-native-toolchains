@@ -129,3 +129,11 @@ When reporting work, use these headings:
 5. `Next gate`
 
 Do not claim an action was completed unless its result was observed. Do not hide failures or omit unresolved dependencies.
+
+## Compatibility and CI rules
+
+- Read `docs/COMPATIBILITY.md` before adding or promoting an artifact.
+- Record the exact device, Android release/API, ABI, CPU baseline/features, sysroot, and runtime dependencies for each qualification result.
+- Never generalize a reference-device PASS to all ARM64 Android devices.
+- Keep CI claims narrow: the current workflow validates manifests, local hashes, JSON syntax, and whitespace; it does not build artifacts or prove runtime compatibility.
+- Do not add release automation or publish release assets until dependency closure, licensing, reproducibility, and runtime gates are satisfied.
