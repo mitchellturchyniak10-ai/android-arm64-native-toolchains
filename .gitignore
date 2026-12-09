@@ -6,3 +6,7 @@ out/
 build/
 .cache/
 *.log
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
