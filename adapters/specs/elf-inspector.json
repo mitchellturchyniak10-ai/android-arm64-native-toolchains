@@ -3,7 +3,7 @@
   "id": "elf-inspector",
   "name": "ELF inspector",
   "version": "0.1.0",
-  "status": "SPEC_ONLY",
+  "status": "IMPLEMENTED_UNQUALIFIED",
   "purpose": "Inspect ELF identity, interpreter, SONAME, dynamic dependencies, symbol versions and RUNPATH/RPATH.",
   "upstream": "https://sourceware.org/binutils/",
   "license": "MIT (adapter specification; implementation must independently review upstream and dependency licenses)",
@@ -25,14 +25,14 @@
     {
       "name": "readelf",
       "required": true,
-      "version_constraint": null,
+      "version_constraint": "LLVM or GNU readelf with -h/-l/-d/-n support",
       "discovery": "Locate readelf on PATH; capture absolute path and version; do not install or replace."
     },
     {
-      "name": "sha256sum",
-      "required": false,
-      "version_constraint": null,
-      "discovery": "Locate sha256sum on PATH; capture absolute path and version; do not install or replace."
+      "name": "Python 3",
+      "required": true,
+      "version_constraint": ">=3.8",
+      "discovery": "Locate python3 on PATH and capture version."
     }
   ],
   "operations": [
@@ -48,9 +48,9 @@
     "User-approved source revision and build configuration"
   ],
   "outputs": [
-    "Structured operation result",
-    "Scoped logs and evidence",
-    "Declared build outputs only for approved build operation"
+    "Structured JSON static ELF report",
+    "SHA-256 and file metadata",
+    "Evidence report when a new output path is explicitly supplied"
   ],
   "environment": [
     "ARTIFACT_PATH"
@@ -64,18 +64,22 @@
     "secret_redaction": true
   },
   "qualification": {
-    "status": "NOT_RUN",
-    "tests": [],
-    "evidence": []
+    "status": "PASS",
+    "tests": [
+      "Unit tests for ELF header, interpreter, NEEDED, SONAME, RPATH and RUNPATH parsing",
+      "Static inspection of the repository-published vulkan-shaders-gen artifact"
+    ],
+    "evidence": [
+      "tests/test_elf_inspector.py",
+      "evidence/elf/vulkan-shaders-gen.json"
+    ]
   },
   "failure_codes": [
     "TOOL_NOT_FOUND",
-    "VERSION_UNSUPPORTED",
-    "TARGET_MISMATCH",
-    "SYSROOT_INCOMPLETE",
-    "PROBE_FAILED",
-    "BUILD_FAILED",
-    "DEPENDENCY_UNRESOLVED",
-    "RUNTIME_UNQUALIFIED"
+    "ARTIFACT_NOT_FOUND",
+    "NOT_REGULAR_FILE",
+    "READELF_FAILED",
+    "OUTPUT_EXISTS",
+    "ELF_FORMAT_UNSUPPORTED"
   ]
 }

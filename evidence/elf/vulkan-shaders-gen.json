@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "inspection": {
+    "method": "readelf static inspection; artifact was not executed or loaded",
+    "readelf": "LLVM (http://llvm.org/):"
+  },
+  "artifact": {
+    "input_path": "artifacts/llama.cpp/vulkan-shaders-gen",
+    "resolved_path": "/data/data/com.termux/files/home/android-arm64-native-toolchains/artifacts/llama.cpp/vulkan-shaders-gen",
+    "is_symlink": false,
+    "size_bytes": 428928,
+    "sha256": "42e137cd7ea444384fab8190c1207a19b591953015e0fe64d1a1ddfaf46eb8fe"
+  },
+  "elf": {
+    "class": "ELF64",
+    "data": "2's complement, little endian",
+    "os_abi": "UNIX - System V",
+    "abi_version": "0",
+    "type": "DYN (Shared object file)",
+    "machine": "AArch64",
+    "entry_point": "0xEF70",
+    "interpreter": "/system/bin/linker64",
+    "needed": [
+      "libc.so",
+      "libc++_shared.so",
+      "libdl.so",
+      "libm.so"
+    ],
+    "soname": null,
+    "runpath": [
+      "/data/data/com.termux/files/usr/bin/../../usr/lib"
+    ],
+    "rpath": [],
+    "android_related_notes": [
+      "Displaying notes found in: .note.android.ident",
+      "Android              0x00000084\tNT_ANDROID_TYPE_IDENT"
+    ],
+    "aarch64_android_candidate": true
+  },
+  "qualification": {
+    "static_inspection": "PASS",
+    "dependency_resolution": "NOT_RUN",
+    "runtime": "NOT_RUN",
+    "portability": "NOT_RUN",
+    "notes": [
+      "DT_NEEDED entries are names, not proof that dependencies are present or compatible.",
+      "Android API requirements are not inferred from ELF class or interpreter.",
+      "AArch64 Android candidate is a heuristic classification, not runtime qualification."
+    ]
+  }
+}

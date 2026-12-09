@@ -111,6 +111,9 @@ Separate static inspection, build success, unit tests, runtime tests, integratio
 - `docs/ADAPTER-CONTRACT.md`: normative adapter lifecycle and result contract.
 - `adapters/catalog.json` and `adapters/specs/`: adapter roadmap/specifications; `SPEC_ONLY` is not an implementation claim.
 - `scripts/validate_adapters.py`: dependency-free catalog, path, status, and safety-contract checks.
+- `scripts/inspect_elf.py`: read-only ELF metadata and SHA-256 inspection; never executes inspected binaries.
+- `tests/`: unit tests for inspection/parser behavior.
+- `evidence/elf/`: captured static ELF inspection reports.
 - `schemas/`: machine-readable contract schemas.
 - `scripts/validate_manifests.py`: dependency-free structural and local artifact integrity checks; not a full JSON Schema validator.
 - `evidence/`: raw or summarized qualification evidence.
@@ -119,7 +122,7 @@ Separate static inspection, build success, unit tests, runtime tests, integratio
 
 ## Validation commands
 
-Run `python3 scripts/validate_manifests.py` and `python3 scripts/validate_adapters.py` from the repository root. This checks required manifest fields, allowed runtime status, artifact path containment, recorded size, and SHA-256 against the local artifact. It is not a complete JSON Schema implementation. Also run `git diff --check` and any relevant build/test commands.
+Run `python3 scripts/validate_manifests.py`, `python3 scripts/validate_adapters.py`, and `python3 -m unittest discover -s tests -v` from the repository root. This checks required manifest fields, allowed runtime status, artifact path containment, recorded size, and SHA-256 against the local artifact. It is not a complete JSON Schema implementation. Also run `git diff --check` and any relevant build/test commands.
 
 ## Response format for agents
 

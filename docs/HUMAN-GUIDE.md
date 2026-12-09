@@ -112,6 +112,10 @@ python3 scripts/validate_manifests.py
 
 This dependency-free checker verifies required fields, local artifact path, recorded size, and SHA-256. It is not a full JSON Schema validator and does not test runtime behavior.
 
+## Inspecting ELF artifacts
+
+Use `python3 scripts/inspect_elf.py path/to/program` for a read-only JSON report of ELF metadata and SHA-256. The tool never executes the binary. See [ELF-INSPECTOR.md](ELF-INSPECTOR.md) for fields and limitations. Static inspection does not prove dependencies resolve or that the program runs.
+
 ## Build adapters
 
 The repository defines a common adapter lifecycle in [ADAPTER-CONTRACT.md](ADAPTER-CONTRACT.md). The catalog under `adapters/` currently contains specifications only. These are interface plans, not installed tools or completed adapter implementations. Run `python3 scripts/validate_adapters.py` to check catalog consistency and mandatory safety properties.
