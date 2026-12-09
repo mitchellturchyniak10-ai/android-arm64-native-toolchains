@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "inspection": {
+    "method": "read-only path, package metadata and compiler-default inspection",
+    "does_not_modify_system": true
+  },
+  "environment": {
+    "prefix": "/data/data/com.termux/files/usr",
+    "termux_version": "googleplay.2026.10.09",
+    "android_release": "17",
+    "android_api_device": "37",
+    "device_abi": "arm64-v8a"
+  },
+  "packages": {
+    "ndk-sysroot": "ndk-sysroot\t29-2",
+    "clang": "clang\t21.1.8-2",
+    "libc++": "libc++\t29"
+  },
+  "clang": {
+    "path": "/data/data/com.termux/files/usr/bin/clang",
+    "version": "clang version 21.1.8",
+    "target_triple": "aarch64-unknown-linux-android30",
+    "resource_dir": "/data/data/com.termux/files/usr/lib/clang/21",
+    "search_dirs": [
+      "programs: =/data/data/com.termux/files/usr/bin",
+      "libraries: =/data/data/com.termux/files/usr/lib/clang/21:/data/data/com.termux/files/usr/bin/../../usr/lib:/system/lib64"
+    ]
+  },
+  "directories": {
+    "include": {
+      "path": "/data/data/com.termux/files/usr/include",
+      "exists": true,
+      "file_count": 21213,
+      "count_truncated": false
+    },
+    "lib": {
+      "path": "/data/data/com.termux/files/usr/lib",
+      "exists": true,
+      "file_count": 25050,
+      "count_truncated": false
+    },
+    "share": {
+      "path": "/data/data/com.termux/files/usr/share",
+      "exists": true,
+      "file_count": 30848,
+      "count_truncated": false
+    },
+    "opt": {
+      "path": "/data/data/com.termux/files/usr/opt",
+      "exists": true,
+      "file_count": 1,
+      "count_truncated": false
+    }
+  },
+  "key_headers": {
+    "stdio.h": [
+      "/data/data/com.termux/files/usr/include/stdio.h"
+    ],
+    "stdlib.h": [
+      "/data/data/com.termux/files/usr/include/stdlib.h"
+    ],
+    "jni.h": [
+      "/data/data/com.termux/files/usr/include/jni.h"
+    ],
+    "android/api-level.h": [
+      "/data/data/com.termux/files/usr/include/android/api-level.h"
+    ],
+    "sys/system_properties.h": [
+      "/data/data/com.termux/files/usr/include/sys/system_properties.h"
+    ],
+    "vulkan/vulkan.h": [
+      "/data/data/com.termux/files/usr/include/vulkan/vulkan.h"
+    ]
+  },
+  "key_libraries": {
+    "libc.so": [
+      "/system/lib64/libc.so"
+    ],
+    "libm.so": [
+      "/system/lib64/libm.so"
+    ],
+    "libdl.so": [
+      "/system/lib64/libdl.so"
+    ],
+    "liblog.so": [
+      "/system/lib64/liblog.so"
+    ],
+    "libandroid.so": [
+      "/data/data/com.termux/files/usr/lib/libandroid.so",
+      "/system/lib64/libandroid.so"
+    ],
+    "libvulkan.so": [
+      "/data/data/com.termux/files/usr/lib/libvulkan.so",
+      "/system/lib64/libvulkan.so"
+    ],
+    "libc++_shared.so": [
+      "/data/data/com.termux/files/usr/lib/libc++_shared.so"
+    ]
+  },
+  "ndk_layout_candidates_found": [],
+  "classification": {
+    "termux_prefix_inventory": "PASS",
+    "ndk_sysroot_package_installed": true,
+    "complete_ndk_layout_detected": false,
+    "api_coverage": "UNKNOWN",
+    "sysroot_completeness": "NOT_ESTABLISHED",
+    "notes": [
+      "Device API level is not proof that every header/library API level is available in the Termux sysroot.",
+      "Presence of the ndk-sysroot package does not make this a complete Android NDK distribution.",
+      "Library paths are presence checks; symlink targets and ABI/API compatibility are not fully validated.",
+      "The report does not hash the entire include/lib trees or resolve every header and library dependency."
+    ]
+  }
+}

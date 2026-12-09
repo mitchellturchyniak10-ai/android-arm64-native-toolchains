@@ -12,6 +12,7 @@ The project starts from a real Android ARM64 device running Termux. It aims to m
 - [Security policy](SECURITY.md) — private vulnerability reporting and artifact integrity.
 - [Support](SUPPORT.md) — where to ask questions and what diagnostic details to provide.
 - [Governance](GOVERNANCE.md) — project decisions and release authority.
+- [Android sysroot inspector](docs/ANDROID-SYSROOT-INSPECTOR.md) — read-only Termux/Bionic environment inventory.
 - [ELF inspector](docs/ELF-INSPECTOR.md) — read-only ELF metadata and SHA-256 inspection.
 - [Build adapter contract](docs/ADAPTER-CONTRACT.md) — common discovery, probe, plan, build, inspect and report interface.
 - [Adapter catalog](adapters/catalog.json) — planned adapter specifications and their qualification states.

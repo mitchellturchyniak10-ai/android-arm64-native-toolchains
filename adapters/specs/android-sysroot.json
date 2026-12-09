@@ -3,7 +3,7 @@
   "id": "android-sysroot",
   "name": "Android sysroot",
   "version": "0.1.0",
-  "status": "SPEC_ONLY",
+  "status": "IMPLEMENTED_UNQUALIFIED",
   "purpose": "Inventory Android/Bionic headers, libraries, API coverage, package provenance and layout without assuming a full NDK.",
   "upstream": null,
   "license": "MIT (adapter specification; implementation must independently review upstream and dependency licenses)",
@@ -23,10 +23,28 @@
   },
   "tools": [
     {
-      "name": "pkg-config",
+      "name": "python3",
       "required": true,
+      "version_constraint": ">=3.8",
+      "discovery": "Locate python3 on PATH and capture version."
+    },
+    {
+      "name": "clang",
+      "required": false,
       "version_constraint": null,
-      "discovery": "Locate pkg-config on PATH; capture absolute path and version; do not install or replace."
+      "discovery": "Locate clang on PATH; capture version, target triple, resource directory and search paths."
+    },
+    {
+      "name": "dpkg-query",
+      "required": false,
+      "version_constraint": null,
+      "discovery": "Query installed package versions without changing package state."
+    },
+    {
+      "name": "getprop",
+      "required": false,
+      "version_constraint": null,
+      "discovery": "Read Android release, API and ABI properties when available."
     }
   ],
   "operations": [
@@ -42,9 +60,10 @@
     "User-approved source revision and build configuration"
   ],
   "outputs": [
-    "Structured operation result",
-    "Scoped logs and evidence",
-    "Declared build outputs only for approved build operation"
+    "Structured JSON inventory of Termux prefix directories",
+    "Key header/library presence checks",
+    "Clang target and search-path defaults",
+    "Package versions and explicitly qualified unknowns"
   ],
   "environment": [
     "SYSROOT",
@@ -60,18 +79,21 @@
     "secret_redaction": true
   },
   "qualification": {
-    "status": "NOT_RUN",
-    "tests": [],
-    "evidence": []
+    "status": "PASS",
+    "tests": [
+      "Unit tests for recursive file counting, missing directory handling and SHA-256 helper",
+      "Read-only inventory of the reference Termux prefix and installed ndk-sysroot package"
+    ],
+    "evidence": [
+      "tests/test_sysroot_inspector.py",
+      "evidence/sysroot/termux-s26.json"
+    ]
   },
   "failure_codes": [
-    "TOOL_NOT_FOUND",
-    "VERSION_UNSUPPORTED",
-    "TARGET_MISMATCH",
-    "SYSROOT_INCOMPLETE",
-    "PROBE_FAILED",
-    "BUILD_FAILED",
-    "DEPENDENCY_UNRESOLVED",
-    "RUNTIME_UNQUALIFIED"
+    "PREFIX_NOT_FOUND",
+    "PERMISSION_DENIED",
+    "OUTPUT_EXISTS",
+    "PACKAGE_QUERY_UNAVAILABLE",
+    "CLANG_NOT_FOUND"
   ]
 }

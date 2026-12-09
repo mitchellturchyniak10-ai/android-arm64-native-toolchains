@@ -25,7 +25,7 @@ jobs:
       - name: Validate artifact manifests and local hashes
         run: python scripts/validate_manifests.py
 
-      - name: Run ELF inspector unit tests
+      - name: Run inspector unit tests
         run: python -m unittest discover -s tests -v
 
       - name: Validate adapter catalog and specifications

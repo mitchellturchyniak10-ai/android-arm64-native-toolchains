@@ -31,7 +31,7 @@
     {
       "id": "android-sysroot",
       "specification": "adapters/specs/android-sysroot.json",
-      "status": "SPEC_ONLY"
+      "status": "IMPLEMENTED_UNQUALIFIED"
     },
     {
       "id": "elf-inspector",

@@ -112,6 +112,7 @@ Separate static inspection, build success, unit tests, runtime tests, integratio
 - `adapters/catalog.json` and `adapters/specs/`: adapter roadmap/specifications; `SPEC_ONLY` is not an implementation claim.
 - `scripts/validate_adapters.py`: dependency-free catalog, path, status, and safety-contract checks.
 - `scripts/inspect_elf.py`: read-only ELF metadata and SHA-256 inspection; never executes inspected binaries.
+- `scripts/inspect_android_sysroot.py`: read-only Termux prefix, sysroot package, header/library presence and Clang-default inventory.
 - `tests/`: unit tests for inspection/parser behavior.
 - `evidence/elf/`: captured static ELF inspection reports.
 - `schemas/`: machine-readable contract schemas.

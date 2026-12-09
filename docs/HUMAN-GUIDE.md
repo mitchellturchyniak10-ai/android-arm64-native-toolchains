@@ -112,6 +112,10 @@ python3 scripts/validate_manifests.py
 
 This dependency-free checker verifies required fields, local artifact path, recorded size, and SHA-256. It is not a full JSON Schema validator and does not test runtime behavior.
 
+## Inspecting the Android sysroot
+
+Run `python3 scripts/inspect_android_sysroot.py` to inventory the Termux prefix, installed sysroot package, selected headers/libraries and Clang defaults. See [ANDROID-SYSROOT-INSPECTOR.md](ANDROID-SYSROOT-INSPECTOR.md). It does not install or change anything and does not claim a complete NDK.
+
 ## Inspecting ELF artifacts
 
 Use `python3 scripts/inspect_elf.py path/to/program` for a read-only JSON report of ELF metadata and SHA-256. The tool never executes the binary. See [ELF-INSPECTOR.md](ELF-INSPECTOR.md) for fields and limitations. Static inspection does not prove dependencies resolve or that the program runs.
